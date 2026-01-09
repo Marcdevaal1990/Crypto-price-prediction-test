@@ -1,16 +1,20 @@
 <script lang="ts">
 	import type { MarketPrediction } from '$lib/types/marketPrediction';
-	import { Button, Progressbar, Card, Avatar } from 'flowbite-svelte';
+	import { Button, Progressbar, Card, Avatar, Input } from 'flowbite-svelte';
 	import { sineOut } from 'svelte/easing';
 
 	let { coin, outcome, onVote } = $props<{
 		coin: MarketPrediction;
 		outcome?: { closed: boolean; outcome: 'yes' | 'no' | null };
-		onVote: (coinId: string, type: 'yes' | 'no') => void;
+		onVote: (coinId: string, type: 'yes' | 'no', amount: number) => void;
 	}>();
 
+	let betAmount = $state(100);
+
 	const emitVote = (type: 'yes' | 'no') => {
-		onVote(coin.coinId, type);
+		if (betAmount > 0) {
+			onVote(coin.coinId, type, betAmount);
+		}
 	};
 
 	let yesPercentage = $derived(
@@ -41,6 +45,16 @@
 					: '';
 		}
 		return '';
+	});
+
+	let potentialWinYes = $derived(() => {
+		const odds = coin.odds.oddsYes > 0 ? coin.odds.oddsYes : 2;
+		return Math.round(betAmount * (1 + odds));
+	});
+
+	let potentialWinNo = $derived(() => {
+		const odds = coin.odds.oddsNo > 0 ? coin.odds.oddsNo : 2;
+		return Math.round(betAmount * (1 + odds));
 	});
 
 	let winningAmount = $derived(() => {
@@ -96,33 +110,73 @@
 					class="mb-3"
 				/>
 			</div>
-			{#if outcome?.closed && winningAmount !== null}
+			{#if outcome?.closed && winningAmount() !== null}
 				<p class="mt-6 text-sm font-medium text-emerald-600">
-					Winning payout: ${winningAmount().toLocaleString()}
+					Winning payout: ${(winningAmount() ?? 0).toLocaleString()}
 				</p>
 			{/if}
 			{#if !outcome?.closed}
+				<!-- Bet Amount Input -->
+				<div class="mt-4 w-full">
+					<div class="flex items-center justify-center gap-2 mb-3">
+						<span class="text-sm text-gray-500">Bet Amount:</span>
+						<div class="relative w-32">
+							<Input
+								type="number"
+								bind:value={betAmount}
+								min="1"
+								step="10"
+								class="pr-12 text-center"
+							/>
+							<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-amber-500 font-bold">
+								BTCD
+							</span>
+						</div>
+					</div>
+					<div class="flex gap-2 justify-center mb-4">
+						{#each [50, 100, 500, 1000] as preset}
+							<button
+								class="px-2 py-1 text-xs rounded bg-gray-100 hover:bg-amber-100 dark:bg-gray-700 dark:hover:bg-amber-900 transition-colors"
+								onclick={() => (betAmount = preset)}
+							>
+								{preset}
+							</button>
+						{/each}
+					</div>
+				</div>
+
 				<div class="mt-2 flex gap-4">
-					<Button
-						class="cursor-pointer"
-						outline
-						color="green"
-						size="md"
-						onclick={() => emitVote('yes')}
-					>
-						Yes {yesPercentage}¢
-					</Button>
-					<Button
-						class="cursor-pointer"
-						outline
-						color="red"
-						size="md"
-						onclick={() => emitVote('no')}
-					>
-						No {noPercentage}¢
-					</Button>
+					<div class="flex flex-col items-center">
+						<Button
+							class="cursor-pointer"
+							outline
+							color="green"
+							size="md"
+							onclick={() => emitVote('yes')}
+						>
+							Yes {yesPercentage}¢
+						</Button>
+						<span class="text-xs text-gray-400 mt-1">
+							Win: {potentialWinYes()} BTCD
+						</span>
+					</div>
+					<div class="flex flex-col items-center">
+						<Button
+							class="cursor-pointer"
+							outline
+							color="red"
+							size="md"
+							onclick={() => emitVote('no')}
+						>
+							No {noPercentage}¢
+						</Button>
+						<span class="text-xs text-gray-400 mt-1">
+							Win: {potentialWinNo()} BTCD
+						</span>
+					</div>
 				</div>
 			{/if}
 		</div>
 	</Card>
 {/if}
+

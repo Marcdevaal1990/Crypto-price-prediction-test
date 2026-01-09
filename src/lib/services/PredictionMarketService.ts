@@ -26,14 +26,14 @@ export class PredictionMarketService {
 			const market: MarketPrediction = needsRefresh
 				? this.createNewMarket(coin, now, endDate)
 				: {
-						...stored,
-						current_price: coin.current_price,
-						market_cap: coin.market_cap,
-						days_remaining: Math.max(
-							0,
-							Math.ceil((endDate.getTime() - now.getTime()) / (24 * 60 * 60 * 1000))
-						)
-					};
+					...stored,
+					current_price: coin.current_price,
+					market_cap: coin.market_cap,
+					days_remaining: Math.max(
+						0,
+						Math.ceil((endDate.getTime() - now.getTime()) / (24 * 60 * 60 * 1000))
+					)
+				};
 
 			markets.push(market);
 		}
@@ -105,6 +105,56 @@ export class PredictionMarketService {
 				};
 			})
 		);
+	}
+
+	/**
+	 * Create a new prediction market
+	 */
+	static createMarket(
+		coinId: string,
+		targetPrice: number,
+		endDate: string
+	): { success: boolean; error?: string; market?: MarketPrediction } {
+		const markets = this.loadMarkets();
+
+		// Check if market already exists for this coin with same end date
+		const existingKey = `${coinId}_${endDate}`;
+		if (markets[existingKey]) {
+			return { success: false, error: 'A market already exists for this coin and end date' };
+		}
+
+		const now = new Date();
+		const market: MarketPrediction = {
+			coinId: existingKey,
+			name: coinId.charAt(0).toUpperCase() + coinId.slice(1).replace(/-/g, ' '),
+			symbol: coinId.toUpperCase().slice(0, 5),
+			image: '', // Will be populated on next data refresh
+			current_price: 0,
+			market_cap: 0,
+			initial_price: 0,
+			prediction_price: targetPrice,
+			prediction_start: now.toISOString().split('T')[0],
+			prediction_end: endDate,
+			days_remaining: Math.ceil(
+				(new Date(endDate).getTime() - now.getTime()) / (24 * 60 * 60 * 1000)
+			),
+			odds: {
+				coinId: existingKey,
+				yes: 0,
+				no: 0,
+				oddsYes: 1,
+				oddsNo: 1
+			}
+		};
+
+		markets[existingKey] = market;
+		this.saveMarketsMap(markets);
+
+		return { success: true, market };
+	}
+
+	private static saveMarketsMap(markets: Record<string, MarketPrediction>): void {
+		fs.writeFileSync(DATA_PATH, JSON.stringify(markets, null, 2));
 	}
 
 	private static saveMarkets(markets: MarketPrediction[]): void {

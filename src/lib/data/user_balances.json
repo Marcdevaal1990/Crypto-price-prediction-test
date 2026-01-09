@@ -1,0 +1,34 @@
+{
+  "anonymous_default_balance": 10000,
+  "users": {
+    "anon_1767961050889_n9kpxo2sv": {
+      "balance": 6478,
+      "totalWagered": 3522,
+      "totalWon": 0,
+      "bets": [
+        "bet_1767961148702_d5uoq1ug8",
+        "bet_1767961200984_wloth6d8d",
+        "bet_1767961201087_mst3rkd2r",
+        "bet_1767961365836_v5jhc42nu",
+        "bet_1767962061583_p6a7kww1i",
+        "bet_1767962093491_v4phms6cg"
+      ]
+    },
+    "anon_1767961468990_kv0739m8k": {
+      "balance": 9100,
+      "totalWagered": 900,
+      "totalWon": 0,
+      "bets": [
+        "bet_1767961490385_ie7g46umr",
+        "bet_1767961491526_f169fml90",
+        "bet_1767961496153_a8cdsx30r",
+        "bet_1767961498367_j9igquoaw",
+        "bet_1767961503009_qmu0xurq1",
+        "bet_1767961505762_qeymie3vn",
+        "bet_1767961943206_bz41njpne",
+        "bet_1767962176611_gorwlbtrt",
+        "bet_1767962178297_ae9344a0l"
+      ]
+    }
+  }
+}

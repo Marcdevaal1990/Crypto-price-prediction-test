@@ -1,0 +1,154 @@
+{
+  "bets": [
+    {
+      "id": "bet_1767961148702_d5uoq1ug8",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961050889_n9kpxo2sv",
+      "type": "no",
+      "amount": 1000,
+      "odds": 0.5,
+      "placedAt": "2026-01-09T12:19:08.702Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961200984_wloth6d8d",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961050889_n9kpxo2sv",
+      "type": "yes",
+      "amount": 1111,
+      "odds": 1,
+      "placedAt": "2026-01-09T12:20:00.984Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961201087_mst3rkd2r",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961050889_n9kpxo2sv",
+      "type": "yes",
+      "amount": 1111,
+      "odds": 0.6666666666666666,
+      "placedAt": "2026-01-09T12:20:01.087Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961365836_v5jhc42nu",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961050889_n9kpxo2sv",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.5,
+      "placedAt": "2026-01-09T12:22:45.836Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961490385_ie7g46umr",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.4,
+      "placedAt": "2026-01-09T12:24:50.387Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961491526_f169fml90",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.3333333333333333,
+      "placedAt": "2026-01-09T12:24:51.527Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961496153_a8cdsx30r",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.2857142857142857,
+      "placedAt": "2026-01-09T12:24:56.153Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961498367_j9igquoaw",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.25,
+      "placedAt": "2026-01-09T12:24:58.367Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961503009_qmu0xurq1",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "no",
+      "amount": 100,
+      "odds": 2.6666666666666665,
+      "placedAt": "2026-01-09T12:25:03.009Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961505762_qeymie3vn",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "no",
+      "amount": 100,
+      "odds": 2,
+      "placedAt": "2026-01-09T12:25:05.762Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767961943206_bz41njpne",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.4444444444444444,
+      "placedAt": "2026-01-09T12:32:23.208Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767962061583_p6a7kww1i",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961050889_n9kpxo2sv",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.4,
+      "placedAt": "2026-01-09T12:34:21.583Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767962093491_v4phms6cg",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961050889_n9kpxo2sv",
+      "type": "no",
+      "amount": 100,
+      "odds": 2,
+      "placedAt": "2026-01-09T12:34:53.491Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767962176611_gorwlbtrt",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "yes",
+      "amount": 100,
+      "odds": 0.45454545454545453,
+      "placedAt": "2026-01-09T12:36:16.611Z",
+      "settled": false
+    },
+    {
+      "id": "bet_1767962178297_ae9344a0l",
+      "marketId": "bitcoin",
+      "userId": "anon_1767961468990_kv0739m8k",
+      "type": "no",
+      "amount": 100,
+      "odds": 1.8333333333333333,
+      "placedAt": "2026-01-09T12:36:18.297Z",
+      "settled": false
+    }
+  ]
+}
